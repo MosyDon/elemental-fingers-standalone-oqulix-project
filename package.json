@@ -1,0 +1,24 @@
+{
+  "name": "elemental-fingers-standalone",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/runtime.mjs && vite",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node scripts/runtime.mjs && vite build"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.1.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.4"
+  }
+}
+

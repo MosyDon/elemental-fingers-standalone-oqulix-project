@@ -1,0 +1,19 @@
+# Dependencies, local package cache and build output
+node_modules/
+.npm-cache/
+dist/
+
+# Recreated from the lockfile by scripts/runtime.mjs
+/public/wasm/
+
+# Local verification, logs and environment settings
+.browser-check-*/
+*.log
+.env
+.env.*
+!.env.example
+
+# Optional personal exports from the game and diagnostic lab
+elemental-fingers-session-*.csv
+elemental-Left-*.json
+elemental-Right-*.json
