@@ -13,7 +13,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open the local URL printed by Vite, usually [localhost:5173](http://localhost:5173/). Select **Begin journey**, choose the male or female Spellweaver, and pick a mode. Both characters have the same abilities. Enter the encounter and allow camera access. Keep one whole hand in view, with the palm generally facing the camera. Either hand works.
+Open the local URL printed by Vite, usually [localhost:5173](http://localhost:5173/). Select **Start adventure** or **Practice**, choose your Spellweaver, and confirm the difficulty or practice guardian. Both characters have the same abilities. Copy the illustrated hand sign, choose **Enable camera & play**, and allow camera access. Keep one whole hand in view, with the palm generally facing the camera. Either hand works.
 
 Enable **graphics acceleration** in Chrome or Edge and restart the browser if the setting changes. Tracking tries the GPU first and falls back to the CPU when GPU initialization fails. Camera access requires localhost or HTTPS.
 
@@ -72,7 +72,7 @@ Shortcuts operate the interface. Spell casting always uses confirmed hand gestur
 
 ## Results and camera privacy
 
-After victory, defeat, or deliberately ending play, choose **Download Session Report** on the results screen. The local CSV contains a header and one session record with UTC start/end times, active exercise duration, character and mode, difficulty or Practice target, outcome, total and per-gesture repetitions, individual and combined attacks, blocks, enemies defeated, progress, damage, and healing. Pauses do not add exercise time. A fist or open palm can count as a confirmed repetition without counting as an elemental attack.
+The results screen shows time played and hand movements. Expand **Session details** to see the full breakdown, or choose **Download Session Report** after victory, defeat, or deliberately ending play. The local CSV contains a header and one session record with UTC start/end times, active exercise duration, character and mode, difficulty or Practice target, outcome, total and per-gesture repetitions, individual and combined attacks, blocks, enemies defeated, progress, damage, and healing. Pauses do not add exercise time. A fist or open palm can count as a confirmed repetition without counting as an elemental attack.
 
 Webcam frames are processed locally. The game requests video only, records no footage, and uploads no camera frames or hand landmarks. Hiding the preview keeps tracking active. Character, mode, difficulty, Practice target, preview visibility, and audio settings use browser-local storage. Refreshing returns to the title. Download the report before leaving the results screen to retain a session record.
 

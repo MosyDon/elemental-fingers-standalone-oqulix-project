@@ -1,0 +1,103 @@
+/* A single hand guide serves both windowed and fullscreen play. */
+.hand-sign { display:block; width:62px; height:64px; flex:none; }
+.sign-strip { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin-top:8px; flex:none; }
+.sign-card { display:flex; align-items:center; justify-content:center; gap:6px; padding:5px; color:#fff4df; background:#27242d; border:1px solid #655a58; border-radius:8px; }
+.sign-card.recognized { background:#23433e; outline:2px solid #89d7be; outline-offset:-2px; }
+.sign-element { display:flex; align-items:center; gap:5px; font-weight:650; }
+.sign-element svg { width:19px; height:19px; }
+.sign-card small,.first-sign span,.first-sign small { display:block; }
+.first-sign { display:flex; align-items:center; gap:14px; width:fit-content; background:#27232dec; border:1px solid #8c7965; padding:8px 16px; border-radius:8px; margin:12px 0; color:#fff1d9; }
+.first-sign strong { font:600 19px Georgia,serif; }
+.hero .actions { align-items:center; }
+.sessionactions { align-items:center; justify-content:flex-end; }
+.sessionactions strong { margin-right:auto; color:#f3d295; }
+.illustrated-row>.hand-sign { position:absolute; left:0; top:1px; }
+.grimoire .folio .illustrated-row { padding-left:91px; min-height:56px; }
+.grimoire .illustrated-row>.hand-sign { width:52px; height:52px; }
+.grimoire .illustrated-row i.book-symbol { left:57px; width:25px; }
+.grimoire .book-symbol svg { width:24px; }
+.grimoire .combo-lesson { display:flex; align-items:center; gap:6px; }
+.grimoire .combo-lesson svg { height:34px; width:34px; }
+.grimoire .folio p { min-height:34px; }
+.grimoire .spread { padding-block:clamp(55px,8vh,82px) clamp(65px,10vh,90px); }
+.help-keys { text-align:center; padding:7px; color:#f3e2c7; font-size:13px; }
+.session-detail { margin:12px 0 22px; }
+.session-detail summary { cursor:pointer; color:#ffe1a8; padding:10px 0; }
+.resultspanel>.statgrid { grid-template-columns:repeat(2,minmax(0,190px)); }
+.game .meter>div:first-child { display:none; }
+.game .meter strong { display:block; }
+@media(max-width:1000px) {
+  .sign-card { flex-direction:column; gap:0; text-align:center; }
+  .sign-element { justify-content:center; }
+  .sign-card .hand-sign { height:48px; width:48px; }
+}
+@media(max-width:640px) {
+  .sign-strip { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .sign-card { flex-direction:row; gap:4px; }
+  .sign-card small { font-size:11px; }
+  .sign-element { font-size:13px; }
+  .sign-card .hand-sign { width:37px; }
+  .first-sign { margin:7px 0; }
+  .help-keys { line-height:1.65; }
+  .game .top { height:auto; min-height:54px; flex-wrap:wrap; }
+  .top nav { flex-wrap:wrap; }
+  .game .intro { max-width:96%; }
+}
+
+
+/* The battlefield takes the space left by the toolbar, guide and session actions. */
+.game-viewport { min-height:100dvh; display:flex; flex-direction:column; }
+.game-viewport>.top { flex:none; }
+.game-viewport>.shell { width:100%; max-width:2000px; flex:1; display:flex; flex-direction:column; gap:10px; margin:0 auto; padding:clamp(10px,1.4vh,20px) clamp(12px,2vw,40px); }
+.game-viewport .shell>.arena { flex:1 0 auto; height:auto; min-height:clamp(320px,45vh,510px); }
+.game-viewport .shell>.cover { min-height:450px; }
+.game-viewport .shell>.setup,.game-viewport .shell>.resultspanel { flex:1; display:flex; flex-direction:column; justify-content:center; padding:clamp(24px,5vw,90px); gap:clamp(8px,1.3vh,18px); }
+.game .setup .portrait img { height:clamp(175px,38vh,420px); }
+.game .choices button { padding:clamp(14px,2.3vh,28px); }
+.game .primary,.game .actions .secondary { min-height:48px; font-size:16px; }
+.game .navbtn { min-height:40px; font-size:15px; }
+.game .hero.intro { position:relative; inset:auto; max-width:none; width:min(62%,930px); min-height:100%; padding:clamp(20px,3vw,55px); }
+.game .shell>.arena:has(.intro) { display:flex; align-items:center; }
+.game .intro .actions { margin:10px 0 0; }
+.game .intro .primary { margin:0; }
+.game .intro .privacy { font-size:15px; margin-top:14px; }
+.game .intro .guide-instruction { font-size:18px; }
+.game .sign-strip { gap:clamp(5px,.6vw,12px); margin:0; flex:1; min-width:0; }
+.game .sign-card { flex-direction:column; gap:2px; text-align:center; padding:5px; justify-content:center; }
+.game .sign-card .hand-sign { width:clamp(68px,9.5vh,108px); height:auto; }
+.game .sign-element { justify-content:center; font-size:clamp(16px,1.18vw,20px); }
+.game .sign-element svg { width:23px; height:23px; }
+.game .sign-card small { font-size:clamp(14px,1vw,17px); }
+.game .intro .sign-strip { width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.game .intro .sign-card { flex-direction:row; }
+.game .intro .hand-sign { width:clamp(54px,5vw,85px); }
+.game .sign-card.suggested { border:3px dashed #ffce79; background:#403423; padding:3px; }
+.game .sign-card.recognized { background:#234c43; outline:3px solid #a1e7c8; outline-offset:-6px; }
+.guidance-dock { display:flex; align-items:stretch; gap:8px; flex:none; }
+.guidance-dock:not(:has(.sign-strip)) { position:absolute; width:0; height:0; }
+.game .guidance-dock video.cam.visible { position:static; align-self:center; width:clamp(122px,10.5vw,172px); height:auto; aspect-ratio:4/3; max-height:none; object-fit:contain; background:#181620; }
+.game .sessionactions { min-height:42px; margin:0; }
+.game .sessionactions .secondary { min-height:40px; }
+.combo-guide,.combo-option,.element-token { display:inline-flex; align-items:center; gap:6px; }
+.combo-guide { flex-wrap:wrap; margin-right:auto; }
+.combo-guide strong { margin-right:5px; }
+.combo-option { background:#302937; padding:5px 8px; border-radius:5px; }
+.element-token svg { width:24px; height:24px; }
+@media(max-width:1050px) {
+  .game .hero.intro { width:65%; }
+  .game .intro .sign-card { flex-direction:column; }
+}
+@media(max-width:760px) {
+  .game .guidance-dock { flex-wrap:wrap; }
+  .game .guidance-dock .sign-strip { flex-basis:100%; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .game .hero.intro { width:100%; margin-top:155px; background:#17121fed; }
+  .game .arena:has(.intro) .figure.boss { height:150px; bottom:auto; top:3px; }
+  .game .intro .sign-card { flex-direction:column; }
+  .game .hero .actions { flex-wrap:wrap; }
+  .game .guidance-dock video.cam.visible { width:120px; }
+  .game .top .navbtn { font-size:14px; }
+  .game .setup,.game .resultspanel { min-width:0; }
+  .game .resultspanel>.statgrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .game .guide-instruction { margin:4px 0; }
+  .game .intro .actions { gap:6px; }
+}
